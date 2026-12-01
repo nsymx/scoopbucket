@@ -3,7 +3,7 @@ package termenv
 import (
 	"os"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 )
 
 var StandardLogger = log.NewWithOptions(os.Stderr, log.Options{
