@@ -12,7 +12,7 @@ import (
 var (
 	name    = "scoopbucket"
 	version = "dev"
-	//url     = "github.com/nsymx/scoopbucket"
+	docsUrl = "https://github.com/nsymx/scoopbucket/blob/main/docs/termenv-guide.md"
 )
 
 func greeter() {
@@ -30,6 +30,7 @@ func main() {
 	flag.Parse()
 
 	if *helpFlag {
+		fmt.Println()
 		fmt.Println("", name, "help:")
 		fmt.Println()
 
@@ -39,6 +40,7 @@ func main() {
 	}
 
 	if *versionFlag {
+		fmt.Println()
 		fmt.Println(termenv.BasicTextStyle.Render(
 			"", name), "-", strings.TrimSpace(version))
 
@@ -46,4 +48,11 @@ func main() {
 	}
 
 	greeter()
+
+	fmt.Println(termenv.AlphaTextStyle.Render("", " ==> You are currently using the binary."))
+	fmt.Println(termenv.AlphaTextStyle.Render("", " ==> Use -h flag to bring up help message"))
+
+	fmt.Println()
+	fmt.Println(termenv.BasicTextStyle.Render("", " Full Documentation:",
+		"\n", termenv.AlphaTextStyle.Render("", docsUrl)))
 }
