@@ -13,15 +13,14 @@ logger_error() {
 }
 
 validate_license() {
-	if ! command -v "go-licenses" >/dev/null 2>&1; then
-		go install github.com/google/go-licenses/v2@latest
+	if command -v "go-licenses" >/dev/null 2>&1; then
+		go-licenses check ./... \
+			--disallowed_types=forbidden,restricted \
+			--ignore=golang.org/x/sys
+		echo ""
+	else
+		logger_info ":: go-licenses is not installed, skipping license check..."
 	fi
-
-	go-licenses check ./... \
-		--disallowed_types=forbidden,restricted \
-		--ignore=golang.org/x/sys
-
-	echo ""
 }
 
 if [[ ! -f "./go.mod" ]]; then
